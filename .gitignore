@@ -13,3 +13,13 @@ data/cache/
 .ailura/
 .coverage
 htmlcov/
+
+# Added by docs cleanup: env variants, logs, OS and editor files
+.env.*
+!.env.example
+.mypy_cache/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
