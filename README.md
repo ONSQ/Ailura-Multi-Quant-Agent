@@ -38,6 +38,7 @@ position limits, stop on the right side of price).
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"            # core: pydantic, pandas, numpy, typer, rich
 pytest                             # 35 offline, deterministic tests
+ruff check ailura tests            # lint, as CI runs it
 
 # One decision, fully offline (synthetic data + deterministic heuristic "LLM")
 ailura analyze AAPL --date 2024-03-01
@@ -75,7 +76,8 @@ server-side refusal fallbacks (`AILURA_ANTHROPIC_FALLBACKS=false` to disable).
 ## Configuration
 
 All fields of `AiluraConfig` (`ailura/config.py`) can be set with
-`AILURA_<FIELD>` environment variables; see `.env.example`. Key knobs:
+`AILURA_<FIELD>` environment variables; see `.env.example`. Nothing loads
+`.env` automatically, so export the variables in your shell. Key knobs:
 
 | Field | Default | Meaning |
 |---|---|---|
